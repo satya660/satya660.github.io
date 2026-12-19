@@ -1,0 +1,33 @@
+{
+  "name": "Satya Prakash Pradhan",
+  "initials": "SP",
+  "role": "AI Engineering & Data Science Lead",
+  "experience": "9+ years",
+  "headline": "Building intelligent AI systems. Solving real business challenges.",
+  "summary": "AI and Data Science professional specializing in Agentic AI, Generative AI, Machine Learning, enterprise architecture and technical leadership.",
+  "location": "Bengaluru, India",
+  "github": "https://github.com/satya660",
+  "linkedin": "",
+  "email": "",
+  "resumeUrl": "",
+  "expertise": [
+    "Agentic AI",
+    "Generative AI",
+    "Large Language Models",
+    "RAG",
+    "MCP",
+    "Multi-Agent Systems",
+    "Machine Learning",
+    "Statistical Analysis",
+    "Python",
+    "SQL",
+    "FastAPI",
+    "LangChain",
+    "PostgreSQL",
+    "Vector Databases",
+    "AWS",
+    "Text-to-SQL",
+    "Solution Architecture",
+    "Technical Leadership"
+  ]
+}

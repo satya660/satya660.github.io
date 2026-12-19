@@ -1,0 +1,337 @@
+
+/* ==========================================
+   GLOBAL DESIGN SYSTEM
+   ========================================== */
+
+:root {
+  color-scheme: dark;
+
+  --color-bg: #05080e;
+  --color-surface: #0d1522;
+  --color-surface-hover: #131f30;
+  --color-border: #233043;
+
+  --color-primary: #4295ff;
+  --color-primary-hover: #2563eb;
+  --color-accent: #60a5fa;
+
+  --color-text: #f1f5f9;
+  --color-muted: #a1a1aa;
+  --color-heading: #f8fafc;
+
+  --font-main: Inter, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --font-code: "JetBrains Mono", Consolas, monospace;
+
+  --container-width: 1200px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --transition: 180ms ease;
+}
+
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background-color: var(--color-bg);
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(37, 99, 235, 0.13),
+      transparent 50%
+    );
+
+  color: var(--color-text);
+  font-family: var(--font-main);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-heading);
+  line-height: 1.2;
+  font-weight: 650;
+  margin-top: 0;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* ==========================================
+   COMMON LAYOUT
+   ========================================== */
+
+.container {
+  width: min(
+    var(--container-width),
+    calc(100% - 48px)
+  );
+
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 80px;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin-bottom: 16px;
+  letter-spacing: -0.04em;
+}
+
+.section-description {
+  color: var(--color-muted);
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+
+/* ==========================================
+   REUSABLE CARDS
+   ========================================== */
+
+.card {
+  background: linear-gradient(
+    145deg,
+    var(--color-surface),
+    #090f1a
+  );
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    transform var(--transition);
+}
+
+.card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   GRID LAYOUTS
+   ========================================== */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  padding: 12px 24px;
+  min-height: 46px;
+
+  border-radius: 999px;
+  border: 1px solid transparent;
+
+  font-weight: 600;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.button-primary {
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #357edb
+  );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 28px rgba(37, 99, 235, 0.22);
+}
+
+.button-primary:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+.button-secondary {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.button-secondary:hover {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+}
+
+
+/* ==========================================
+   TECHNOLOGY TAGS
+   ========================================== */
+
+.tag {
+  display: inline-flex;
+  padding: 6px 12px;
+
+  font-size: 0.82rem;
+
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+
+/* ==========================================
+   TABLET DESIGN
+   ========================================== */
+
+@media (max-width: 900px) {
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section {
+    padding-block: 60px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE DESIGN
+   ========================================== */
+
+@media (max-width: 600px) {
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding-block: 44px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}

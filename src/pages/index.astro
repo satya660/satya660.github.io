@@ -1,16 +1,273 @@
+
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import profile from "../data/profile.json";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+
+  <!-- Professional introduction -->
+  <section class="section hero">
+    <div class="container">
+
+      <p class="eyebrow">
+        AI Engineering / Data Science / Leadership
+      </p>
+
+      <h1>{profile.name}</h1>
+
+      <h2>{profile.role}</h2>
+
+      <p class="hero-headline">
+        {profile.headline}
+      </p>
+
+      <p class="hero-description">
+        {profile.summary}
+      </p>
+
+      <div class="hero-actions">
+
+        <a
+          href="#projects"
+          class="button button-primary"
+        >
+          Explore My Work
+        </a>
+
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button button-secondary"
+        >
+          GitHub Profile
+        </a>
+
+      </div>
+
+      <div class="grid-3 highlights">
+
+        <article class="card">
+          <strong>{profile.experience}</strong>
+          <p>Professional experience</p>
+        </article>
+
+        <article class="card">
+          <strong>AI & ML</strong>
+          <p>Engineering expertise</p>
+        </article>
+
+        <article class="card">
+          <strong>Lead</strong>
+          <p>Technical leadership</p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="section projects" id="projects">
+    <div class="container">
+
+      <p class="eyebrow">
+        Selected work
+      </p>
+
+      <h2 class="section-title">
+        Featured Engineering Projects
+      </h2>
+
+      <p class="section-description">
+        Practical AI applications and engineering
+        solutions focused on business value,
+        reliability and intelligent automation.
+      </p>
+
+      <article class="card flagship">
+
+        <p class="eyebrow">
+          Flagship project · Working MVP
+        </p>
+
+        <h3>InsightReport AI</h3>
+
+        <p>
+          An intelligent business reporting platform
+          combining deterministic analytics,
+          evidence-grounded AI narratives and
+          customizable multi-format reports.
+        </p>
+
+        <div class="tags">
+          {
+            [
+              "Python",
+              "Streamlit",
+              "Ollama",
+              "Pandas",
+              "Pydantic"
+            ].map((technology) => (
+              <span class="tag">
+                {technology}
+              </span>
+            ))
+          }
+        </div>
+
+        <p class="project-status">
+          Public demonstration integration planned.
+        </p>
+
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Technical expertise -->
+  <section class="section">
+    <div class="container">
+
+      <p class="eyebrow">
+        Capabilities
+      </p>
+
+      <h2 class="section-title">
+        Technical Expertise
+      </h2>
+
+      <div class="tags">
+        {
+          profile.expertise.map((skill) => (
+            <span class="tag">{skill}</span>
+          ))
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Website footer -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <p>
+        © {new Date().getFullYear()}
+        {profile.name}
+        · AI Engineering & Data Science
+      </p>
+
+    </div>
+  </footer>
+
+</BaseLayout>
+
+<style>
+
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 70px;
+
+    background:
+      radial-gradient(
+        ellipse at 85% 10%,
+        rgba(37, 99, 235, 0.14),
+        transparent 45%
+      );
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    letter-spacing: -0.055em;
+    margin: 24px 0 18px;
+  }
+
+  .hero h2 {
+    color: var(--color-primary);
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    margin-bottom: 24px;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    max-width: 850px;
+  }
+
+  .hero-description {
+    color: var(--color-muted);
+    max-width: 750px;
+    font-size: 1.05rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .highlights {
+    margin-top: 60px;
+  }
+
+  .highlights strong {
+    font-size: 1.8rem;
+    color: var(--color-heading);
+  }
+
+  .highlights p {
+    margin: 8px 0 0;
+    color: var(--color-muted);
+  }
+
+  .projects {
+    border-block: 1px solid var(--color-border);
+  }
+
+  .flagship h3 {
+    font-size: 2rem;
+    margin-bottom: 18px;
+  }
+
+  .flagship p:not(.eyebrow) {
+    max-width: 800px;
+    color: var(--color-muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .flagship .project-status {
+    margin-top: 24px;
+    margin-bottom: 0;
+    color: var(--color-accent);
+    font-size: 0.88rem;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding: 24px 0;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+  }
+
+  .site-footer p {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      padding-top: 60px;
+    }
+
+    .highlights {
+      margin-top: 36px;
+    }
+  }
+
+</style>
